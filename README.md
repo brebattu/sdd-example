@@ -1,79 +1,60 @@
-# Workflow de développement d'une feature : Spec Kit + IBM Bob
+# SDD niveau 1 avec IBM Bob
 
-Cas de base : une feature de taille moyenne, un dev, quelques jours de travail.
+Exemple de mise en place du Spec Driven Development « spec-first » sur un projet Java Spring, avec le mode Plan de Bob et sans Spec Kit.
 
-## 1. Le process
+## Les trois niveaux de SDD
+
+| Niveau | Principe | Retenu |
+|---|---|---|
+| Spec-first | La spec précède le code et sert à la tâche en cours | Oui |
+| Spec-anchored | La spec est conservée et évolue avec la fonctionnalité | Non |
+| Spec-as-source | Seule la spec est éditée, jamais le code | Non |
+
+Référence : Birgitta Böckeler, [Understanding Spec-Driven-Development](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html).
+
+Ici, la spec est une trace datée de ce qui a été validé. Elle n'est pas maintenue après la livraison.
+
+## Workflow
+
+Une branche par ticket, une seule PR.
 
 ```mermaid
 flowchart TD
-    A["1. Ticket prêt<br/>(BA)"] --> B["2. Spec<br/>/speckit-specify + /speckit-clarify<br/>(dev)"]
-    B --> C{"Validation spec<br/>(BA)"}
-    C -- ajustements --> B
-    C -- OK --> D["3. Plan technique<br/>/speckit-plan<br/>(dev)"]
-    D --> E{"Validation plan<br/>(Techlead)"}
-    E -- ajustements --> D
-    E -- OK --> F["4. Tâches + PR spec<br/>/speckit-tasks<br/>(dev)"]
-    F --> G{"Revue PR spec<br/>(BA + Techlead)"}
-    G -- corrections --> F
-    G -- merge --> H["5. Implémentation<br/>/speckit-implement<br/>(dev + Bob)"]
-    H --> I["6. Convergence<br/>/speckit-converge<br/>(dev + Bob)"]
-    I -- écarts avec la spec --> H
-    I -- Converged --> J["7. PR code"]
-    J --> K{"CI + ArchUnit<br/>verts ?"}
-    K -- non --> H
-    K -- oui --> L{"Revue humaine<br/>(autre dev)"}
-    L -- corrections --> H
-    L -- merge --> M["8. Recette<br/>(testeur)"]
-    M --> N["Déploiement<br/>(pipeline du client)"]
-    N --> O["9. Rétro<br/>(équipe)"]
-    O -. nouvelle règle .-> P["AGENTS.md / ArchUnit / ADR"]
+    A["Branche feature/DEMO-123 depuis develop"] --> B["Mode Plan : clarification puis spec"]
+    B --> C["Commit de la spec, PR en brouillon"]
+    C --> D{"OK tech lead<br/>et fonctionnel ?"}
+    D -- ajustements --> B
+    D -- OK --> E["Implémentation sur la même branche"]
+    E --> F["PR prête : revue du code contre la spec"]
+    F --> G["Merge dans develop"]
 ```
 
-## 2. Ce qui alimente le workflow
+La validation est une règle d'équipe : le « spec OK » est posé en commentaire de la PR. Rien ne bloque techniquement le code avant ce OK.
 
-Trois familles, chacune avec un rôle différent. La base projet est posée une fois, puis enrichie à chaque rétro.
+## Structure
 
-```mermaid
-flowchart LR
-    subgraph G["Guides : Bob sait quoi faire"]
-        G1["AGENTS.md"]
-        G2["Constitution Spec Kit"]
-        G3["ADR"]
-        G4["Module de référence"]
-    end
-    subgraph S["Capteurs : le résultat est bon ?"]
-        S1["CI : build, tests, lint, scan"]
-        S2["ArchUnit"]
-        S3["Revue humaine"]
-        S4["Recette du testeur"]
-    end
-    subgraph R["Garde-fous : Bob ne fait pas de dégâts"]
-        R1["Politique d'auto-approve"]
-        R2[".bobignore"]
-        R3["Accord client sur les données"]
-    end
-    G --> W["Étapes 2 à 5 :<br/>spec, plan, tâches, implémentation"]
-    S --> V["Étapes 5 à 8 :<br/>implémentation, convergence, revue, recette"]
-    R --> W2["Étape 5 :<br/>implémentation"]
-    O["9. Rétro"] -. enrichit .-> G
-    O -. enrichit .-> S
-```
+| Fichier | Rôle | Chargement |
+|---|---|---|
+| `AGENTS.md` | Index du projet, règles courtes, renvois vers les normes | Chaque conversation |
+| `.bob/rules-plan/01-spec.md` | Clarification, format de la spec, arrêt avant le code | Mode Plan |
+| `docs/dev/erreurs.md` | Gestion des erreurs | À la demande, via `AGENTS.md` |
+| `docs/dev/tests-unitaires.md` | Stratégie de test | À la demande, via `AGENTS.md` |
+| `docs/dev/normes.md` | Normes de développement | À la demande, via `AGENTS.md` |
+| `specs/` | Une spec par ticket, committée | Sur demande (`@specs/...`) |
+| `docs/mise-en-place.md` | Prompt pour installer cette structure dans un projet | Une fois |
 
-## 3. Ce qui intervient à chaque étape
+## Utilisation au quotidien
 
-1. **Ticket prêt** : Definition of Ready (besoin clair, critères d'acceptation présents).
-2. **Spec** : constitution Spec Kit, AGENTS.md, ADR (contraintes déjà décidées).
-3. **Plan technique** : ADR et constitution (validation du techlead contre ces références), module de référence comme modèle.
-4. **Tâches + PR spec** : règles de PR (une PR spec, une PR code), revue BA + techlead.
-5. **Implémentation** : AGENTS.md (stack, commandes, interdits), module de référence, politique d'auto-approve, `.bobignore`, CI et ArchUnit lancés en local et en continu.
-6. **Convergence** : critères d'acceptation de la spec comme référence.
-7. **PR code** : CI (build, tests, lint, scan des dépendances), ArchUnit, revue humaine, Definition of Done.
-8. **Recette** : critères d'acceptation de la spec, cas de test du testeur.
-9. **Rétro** : toute dérive de Bob devient une ligne dans AGENTS.md, une règle ArchUnit ou une ADR.
+1. Passer en mode Plan, donner le numéro et le texte du ticket.
+2. Répondre aux questions.
+3. Relire `specs/AAAA-MM-JJ-<TICKET>-<slug>.md`, committer, ouvrir la PR en brouillon.
+4. Après le OK, passer en mode Agent (ou Code) : `Implémente @specs/<fichier>.md`.
 
-## 4. Qui valide quoi
+## Évolutions possibles
 
-- **BA** : la spec (étape 2) et le fonctionnel de la PR spec (étape 4).
-- **Techlead** : le plan (étape 3) et le technique de la PR spec (étape 4). En filet à l'étape 7 seulement si la PR touche à l'architecture.
-- **Autre dev** : la PR code (étape 7).
-- **Testeur** : la recette (étape 8).
+- Un skill dans `.bob/skills/` quand Bob rate plusieurs fois la même procédure.
+- Un hook ou un contrôle CI si l'équipe saute la validation.
+
+L'ancien workflow basé sur Spec Kit est archivé dans [docs/archive](docs/archive/workflow-speckit.md).
+
+Les noms de modes et les emplacements de fichiers dépendent de la version de Bob : à vérifier sur la vôtre.
