@@ -6,7 +6,7 @@ Pour toute demande liée à un ticket, ces consignes complètent ta façon habit
 Avant de rédiger, pose les questions qui changent la solution, une par une, avec options et recommandation. N'invente aucune règle métier.
 
 ## Fichier
-`specs/AAAA-MM-JJ-<TICKET>-<slug>.md`
+`specs/AAAA-MM-JJ-<TICKET>-<slug>.md`, à la racine du workspace. Une seule spec par ticket, même s'il touche plusieurs projets.
 
 - Date du jour, numéro du ticket (ex. DEMO-123), slug court en minuscules avec des tirets.
 - Si le numéro ou la date manque, demande-le.
@@ -23,17 +23,18 @@ Avant de rédiger, pose les questions qui changent la solution, une par une, ave
 - Décisions, hypothèses, questions ouvertes
 
 ## Technique
+- Projets touchés (lire leur `AGENTS.md`)
 - Code existant concerné et approche retenue
 - Alternatives écartées et pourquoi
-- Normes applicables (`docs/dev/`)
+- Normes applicables (`docs/dev/`, `lib-commune/docs/`)
 - Contrats d'API, modèle de données, migrations
 - Sécurité, transactions, performance, logs
 - Compatibilité, déploiement, retour arrière
 - Risques
-- Tâches ordonnées (fichiers concernés)
+- Tâches ordonnées, groupées par projet (fichiers concernés)
 - Stratégie de test, reliée aux critères d'acceptation
 
 Une rubrique sans objet : écris « sans objet ».
 
 ## Fin
-Vérifie que chaque critère a une tâche et un test. Puis arrête-toi et rappelle : « Committe la spec, ouvre la PR en brouillon et attends le OK du tech lead et du fonctionnel avant d'implémenter. »
+Vérifie que chaque critère a une tâche et un test. Puis arrête-toi et rappelle : « Ouvre la PR de spec sur le workspace. Après validation du tech lead et du fonctionnel et merge dans main, implémente. »

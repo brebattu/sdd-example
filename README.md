@@ -1,6 +1,16 @@
-# SDD niveau 1 avec IBM Bob
+# SDD niveau 1 avec IBM Bob : workspace multi-projets
 
-Exemple de mise en place du Spec Driven Development « spec-first » sur un projet Java Spring, avec le mode Plan de Bob et sans Spec Kit.
+Gabarit d'un repo « workspace » qui regroupe plusieurs projets Java Spring, ouvert dans IntelliJ, avec le mode Plan de Bob et sans Spec Kit.
+
+## Démarrage
+
+```bash
+git clone <url-du-workspace> workspace
+cd workspace
+GIT_BASE=git@github.com:<organisation> ./setup.sh
+```
+
+Puis ouvrir `pom.xml` dans IntelliJ « as a project ». Sous Windows, lancer le script dans Git Bash.
 
 ## Les trois niveaux de SDD
 
@@ -12,38 +22,30 @@ Exemple de mise en place du Spec Driven Development « spec-first » sur un proj
 
 Référence : Birgitta Böckeler, [Understanding Spec-Driven-Development](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html).
 
-Ici, la spec est une trace datée de ce qui a été validé. Elle n'est pas maintenue après la livraison.
-
 ## Workflow
 
-Une branche par ticket, une seule PR : la spec est validée dans la PR en brouillon, puis le code est ajouté sur la même branche.
-
-Diagramme de séquence : [workflow.md](workflow.md).
+La spec est validée et mergée dans le workspace avant le code. Détail : [workflow.md](workflow.md).
 
 ## Structure
 
-| Fichier | Rôle | Chargement |
-|---|---|---|
-| `AGENTS.md` | Index du projet, règles courtes, renvois vers les normes | Chaque conversation |
-| `.bob/rules-plan/01-spec.md` | Clarification, format de la spec, arrêt avant le code | Mode Plan |
-| `docs/dev/erreurs.md` | Gestion des erreurs | À la demande, via `AGENTS.md` |
-| `docs/dev/tests-unitaires.md` | Stratégie de test | À la demande, via `AGENTS.md` |
-| `docs/dev/normes.md` | Normes de développement | À la demande, via `AGENTS.md` |
-| `specs/` | Une spec par ticket, committée | Sur demande (`@specs/...`) |
-| `docs/mise-en-place.md` | Prompt pour installer cette structure dans un projet | Une fois |
+| Fichier | Rôle |
+|---|---|
+| `AGENTS.md` | Carte des projets, règles courtes, renvois vers les normes |
+| `.bob/rules-plan/01-spec.md` | Règle du mode Plan |
+| `docs/dev/` | Normes communes (exemples à remplacer) |
+| `specs/` | Une spec par ticket |
+| `setup.sh` | Clone les projets (dossiers ignorés par Git) |
+| `pom.xml` | Agrégateur Maven, ne change pas le parent des projets |
+| `.run/` | Configurations de lancement IntelliJ partagées |
+| `examples/` | Fichiers à placer dans les repos des projets |
+| `docs/mise-en-place.md` | Prompt d'installation pour Bob |
 
-## Utilisation au quotidien
+Un nouveau projet s'ajoute dans `setup.sh`, `.gitignore`, `pom.xml` et `AGENTS.md`.
 
-1. Passer en mode Plan, donner le numéro et le texte du ticket.
-2. Répondre aux questions.
-3. Relire `specs/AAAA-MM-JJ-<TICKET>-<slug>.md`, committer, ouvrir la PR en brouillon.
-4. Après le OK, passer en mode Agent (ou Code) : `Implémente @specs/<fichier>.md`.
+## À vérifier sur votre poste
 
-## Évolutions possibles
+- Le mode Plan est sélectionnable dans IntelliJ (Bob Shell via `bob acp`) et charge la règle.
+- Bob lit et cherche dans les dossiers des projets, bien qu'ils soient dans `.gitignore`.
+- La version de `lib-commune` attendue par les applications est celle du code cloné.
 
-- Un skill dans `.bob/skills/` quand Bob rate plusieurs fois la même procédure.
-- Un hook ou un contrôle CI si l'équipe saute la validation.
-
-L'ancien workflow basé sur Spec Kit est archivé dans [docs/archive](docs/archive/workflow-speckit.md).
-
-Les noms de modes et les emplacements de fichiers dépendent de la version de Bob : à vérifier sur la vôtre.
+L'ancien workflow Spec Kit est archivé dans [docs/archive](docs/archive/workflow-speckit.md).

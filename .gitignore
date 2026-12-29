@@ -1,0 +1,9 @@
+# projets clonés par setup.sh
+/app-principale/
+/app-secondaire/
+/lib-commune/
+/autre-app/
+
+target/
+/.idea/
+*.iml
