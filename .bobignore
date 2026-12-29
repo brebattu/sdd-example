@@ -1,0 +1,33 @@
+# Fichiers que les outils de Bob ne doivent pas lire. Syntaxe .gitignore.
+# Ce n'est pas un bac à sable : voir le README.
+
+# Variables d'environnement
+.env
+.env.*
+*.env
+!.env.example
+
+# Clés et certificats
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+
+# Secrets et configurations locales
+secrets/
+credentials*.json
+application-local.yml
+application-local.yaml
+application-local.properties
+application-prod.yml
+application-prod.yaml
+application-prod.properties
+settings-security.xml
+
+# Données et bruit
+*.dump
+*.log
+target/
