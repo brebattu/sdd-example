@@ -16,20 +16,9 @@ Ici, la spec est une trace datée de ce qui a été validé. Elle n'est pas main
 
 ## Workflow
 
-Une branche par ticket, une seule PR.
+Une branche par ticket, une seule PR : la spec est validée dans la PR en brouillon, puis le code est ajouté sur la même branche.
 
-```mermaid
-flowchart TD
-    A["Branche feature/DEMO-123 depuis develop"] --> B["Mode Plan : clarification puis spec"]
-    B --> C["Commit de la spec, PR en brouillon"]
-    C --> D{"OK tech lead<br/>et fonctionnel ?"}
-    D -- ajustements --> B
-    D -- OK --> E["Implémentation sur la même branche"]
-    E --> F["PR prête : revue du code contre la spec"]
-    F --> G["Merge dans develop"]
-```
-
-La validation est une règle d'équipe : le « spec OK » est posé en commentaire de la PR. Rien ne bloque techniquement le code avant ce OK.
+Diagramme de séquence : [workflow.md](workflow.md).
 
 ## Structure
 
