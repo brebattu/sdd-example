@@ -1,27 +1,24 @@
-# Installer la structure dans un projet existant
+# Adapter ce gabarit aux projets réels
 
-Rendre ce repo accessible à Bob (copie dans un dossier hors du projet), puis lui donner ce prompt en mode Agent (ou Code) depuis le projet cible.
+Copier le contenu de ce repo dans le repo workspace, adapter la liste des projets dans `setup.sh`, lancer le script, puis donner ce prompt à Bob en mode Agent (ou Code).
 
 ```text
-Mets en place la structure SDD décrite dans le README du dossier
-<chemin vers sdd-example>.
+Adapte ce workspace aux projets clonés à sa racine.
 
-1. Analyse ce projet : stack, architecture, commandes, conventions.
-2. Crée AGENTS.md d'après le gabarit, avec les valeurs réelles.
-   S'il existe déjà, propose les ajouts sans l'écraser.
-3. Copie .bob/rules-plan/01-spec.md et adapte le préfixe des tickets.
-4. Crée docs/dev/ à partir de mes documents existants. Demande-moi
-   où ils sont. Ne reprends pas les exemples comme s'ils étaient
+1. Analyse chaque projet : stack, architecture, commandes, dépendances.
+2. Complète AGENTS.md avec les valeurs réelles et la carte des projets.
+3. Ajuste pom.xml, .gitignore et .run/ (classes principales, modules).
+4. Propose un AGENTS.md court par projet, limité à ses particularités.
+5. Remplis docs/dev/ et lib-commune/docs/erreurs.md à partir de mes
+   documents. Demande-moi où ils sont. Les exemples ne sont pas
    les normes du projet.
-5. Crée specs/ avec un fichier .gitkeep, sans la spec d'exemple.
-6. Signale tout écart entre le code et les normes, sans modifier
-   le code.
+6. Retire la spec DEMO-123 et le dossier examples/ une fois repris.
 
-Montre-moi la liste des fichiers prévus avant d'écrire.
+Montre-moi les changements prévus avant d'écrire.
 ```
 
 ## Vérification
 
-1. En mode Plan, soumettre un vrai ticket : Bob pose des questions, nomme bien le fichier et s'arrête.
-2. Demander un service avec gestion d'erreurs : Bob ouvre `docs/dev/erreurs.md`.
-3. Comparer un plan avec et sans la règle, pour vérifier que rien n'est perdu.
+1. En mode Plan, soumettre un vrai ticket : Bob pose des questions, crée la spec dans `specs/` et s'arrête.
+2. Demander un service avec gestion d'erreurs : Bob ouvre `erreurs.md`.
+3. Comparer un plan avec et sans la règle.

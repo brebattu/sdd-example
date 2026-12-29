@@ -34,11 +34,13 @@
 
 ## Technique
 
+**Projets touchés.** `app-principale` uniquement.
+
 **Code concerné et approche.** Ajouter un point d'entrée au contrôleur des commandes et un service d'export.
 
 **Alternative écartée.** Export asynchrone : inutile au volume supposé.
 
-**Normes applicables.** `erreurs.md`, `tests-unitaires.md`, `normes.md`.
+**Normes applicables.** `lib-commune/docs/erreurs.md`, `tests-unitaires.md`, `normes.md`.
 
 **API.** `GET /orders/export?from=AAAA-MM-JJ&to=AAAA-MM-JJ`, réponse `text/csv`. Modèle de données et migrations : sans objet.
 

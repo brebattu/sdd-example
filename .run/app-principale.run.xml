@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- Gabarit : adapter la classe principale et le module -->
+  <configuration default="false" name="app-principale" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.app.Application" />
+    <module name="app-principale" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=local" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
