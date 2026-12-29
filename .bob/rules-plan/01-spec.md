@@ -26,6 +26,7 @@ Avant de rédiger, pose les questions qui changent la solution, une par une, ave
 - Projets touchés (lire leur `AGENTS.md`)
 - Code existant concerné et approche retenue
 - Alternatives écartées et pourquoi
+- ADR applicables (index : `docs/adr/README.md`)
 - Normes applicables (`docs/dev/`, `lib-commune/docs/`)
 - Contrats d'API, modèle de données, migrations
 - Sécurité, transactions, performance, logs
@@ -35,6 +36,9 @@ Avant de rédiger, pose les questions qui changent la solution, une par une, ave
 - Stratégie de test, reliée aux critères d'acceptation
 
 Une rubrique sans objet : écris « sans objet ».
+
+## Décisions d'architecture
+Si le ticket impose une décision structurante ou contredit une ADR, signale-le et propose un brouillon dans `docs/adr/` (statut Proposée), ajouté à l'index. Il part dans la PR de spec.
 
 ## Fin
 Vérifie que chaque critère a une tâche et un test. Puis arrête-toi et rappelle : « Ouvre la PR de spec sur le workspace. Après validation du tech lead et du fonctionnel et merge dans main, implémente. »

@@ -28,6 +28,9 @@ Avant de modifier un projet, lire son `AGENTS.md`.
 - Écriture ou modification de tests : `docs/dev/tests-unitaires.md`
 - Tout développement Java : `docs/dev/normes.md`
 
+## Décisions d'architecture
+Avant un choix d'architecture, lire `docs/adr/README.md`, puis les ADR utiles.
+
 ## Toujours
 - Jamais d'exception avalée.
 - Tout comportement nouveau a un test.
